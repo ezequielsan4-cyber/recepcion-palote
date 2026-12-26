@@ -1,0 +1,16 @@
+{
+  "name": "Recepción Palote Centro",
+  "short_name": "Recepción",
+  "description": "Recepción de mercadería de Palote Centro",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5c0a2e",
+  "theme_color": "#5c0a2e",
+  "lang": "es-AR",
+  "icons": [
+    { "src": "icon.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "256x256", "type": "image/png", "purpose": "maskable" }
+  ]
+}
