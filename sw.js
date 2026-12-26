@@ -1,6 +1,6 @@
 // Service worker mínimo: lo pide Chrome para ofrecer "Instalar app". Guarda la portada y los íconos.
-var CACHE = 'recepcion-palote-v2';
-var ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon.png'];
+var CACHE = 'recepcion-palote-v3';
+var ARCHIVOS = ['./', 'index.html', '/palote-centro/volver.js', 'manifest.webmanifest', 'icon.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARCHIVOS.map(function (a) { return new Request(a, { cache: 'reload' }); })); }));
