@@ -24,6 +24,7 @@
 <body>
 <div id="inicio"><img src="icon.png" alt="Palote"><div id="texto"></div><div id="barra"><i></i></div></div>
 <script>
+(function () {  // todo encerrado: si no, los nombres de esta página pisan los de la app
   // Link de la app web de Apps Script (termina en /exec)
   var APP_URL = 'https://script.google.com/macros/s/AKfycbykNsgRUDYXt5M4Bw-X0j9CjLofR3PIsxN_coDiJec_tK4oBUV7SzKaqi2DMw0sWm_WqA/exec';
   var CLAVE_APP = 'palote_recepcion_app';
@@ -92,6 +93,7 @@
       primeraVez();
     }
   }
+})();
 </script>
 </body>
 </html>
