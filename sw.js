@@ -1,5 +1,5 @@
 // Service worker mínimo: lo pide Chrome para ofrecer "Instalar app". Guarda la portada y los íconos.
-var CACHE = 'recepcion-palote-v4';
+var CACHE = 'recepcion-palote-v5';
 var ARCHIVOS = ['./', 'index.html', '/palote-centro/volver.js', '/palote-centro/sinred.js', '/palote-centro/borrador.js', '/palote-centro/franco.js', '/palote-centro/bloqueo.js', '/palote-centro/horarios.js', 'manifest.webmanifest', 'icon.png'];
 
 self.addEventListener('install', function (e) {
@@ -15,6 +15,7 @@ self.addEventListener('activate', function (e) {
 });
 
 // Abre al instante con lo guardado y se actualiza por detrás; si no hay nada guardado, va a la red
+// cacheName: solo lo guardado por esta app; Stock y Recepción tienen sus copias de los mismos archivos y pueden ser viejas
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   var red = fetch(e.request.url, { cache: 'no-cache' }).then(function (r) {
@@ -23,5 +24,5 @@ self.addEventListener('fetch', function (e) {
     return caches.open(CACHE).then(function (c) { return c.put(e.request, copia); }).then(function () { return r; });
   });
   e.waitUntil(red.catch(function () {}));
-  e.respondWith(caches.match(e.request).then(function (g) { return g || (e.request.mode === 'navigate' ? red.catch(function () { return caches.match(e.request, { ignoreSearch: true }); }) : red); }));
+  e.respondWith(caches.match(e.request, { cacheName: CACHE }).then(function (g) { return g || (e.request.mode === 'navigate' ? red.catch(function () { return caches.match(e.request, { cacheName: CACHE, ignoreSearch: true }); }) : red); }));
 });
