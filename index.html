@@ -23,6 +23,7 @@
 </head>
 <body>
 <div id="inicio"><img src="icon.png" alt="Palote"><div id="texto"></div><div id="barra"><i></i></div></div>
+<script src="/palote-centro/sinred.js"></script>
 <script>
 (function () {  // todo encerrado: si no, los nombres de esta página pisan los de la app
   // Link de la app web de Apps Script (termina en /exec)
@@ -41,9 +42,7 @@
   }
 
   function pedir(funcion, datos, bien, mal) {
-    fetch(APP_URL, { method: 'POST', credentials: 'omit', body: JSON.stringify({ f: funcion, a: datos }) })
-      .then(leerJson)
-      .then(function (r) { if (!r.ok) throw new Error(r.error || 'Error de la planilla'); return r.r; })
+    window.paloteRed.pedir('recepcion', APP_URL, funcion, datos)   // sin internet contesta con lo guardado y deja lo cargado en espera
       .then(function (r) { if (bien) bien(r); }, function (e) { if (mal) mal(e); });
   }
 
@@ -67,7 +66,9 @@
   function mostrarApp(html) {
     var cab = '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Recepción Palote"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><script src="/palote-centro/volver.js" defer><\/script>';
     document.open();
-    document.write(html.replace('<head>', '<head>' + cab));
+    var fin = html.lastIndexOf('</body>');
+    if (fin >= 0) html = html.slice(0, fin) + '<script src="/palote-centro/borrador.js"><\/script>' + html.slice(fin);
+    document.write(html.replace('<head>', function (h) { return h + cab; }));
     document.close();
   }
 

@@ -1,6 +1,6 @@
 // Service worker mínimo: lo pide Chrome para ofrecer "Instalar app". Guarda la portada y los íconos.
-var CACHE = 'recepcion-palote-v3';
-var ARCHIVOS = ['./', 'index.html', '/palote-centro/volver.js', 'manifest.webmanifest', 'icon.png'];
+var CACHE = 'recepcion-palote-v4';
+var ARCHIVOS = ['./', 'index.html', '/palote-centro/volver.js', '/palote-centro/sinred.js', '/palote-centro/borrador.js', '/palote-centro/franco.js', '/palote-centro/bloqueo.js', '/palote-centro/horarios.js', 'manifest.webmanifest', 'icon.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARCHIVOS.map(function (a) { return new Request(a, { cache: 'reload' }); })); }));
@@ -23,5 +23,5 @@ self.addEventListener('fetch', function (e) {
     return caches.open(CACHE).then(function (c) { return c.put(e.request, copia); }).then(function () { return r; });
   });
   e.waitUntil(red.catch(function () {}));
-  e.respondWith(caches.match(e.request).then(function (g) { return g || red; }));
+  e.respondWith(caches.match(e.request).then(function (g) { return g || (e.request.mode === 'navigate' ? red.catch(function () { return caches.match(e.request, { ignoreSearch: true }); }) : red); }));
 });
